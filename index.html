@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp chúc mừng 20/10 💐</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe6f0, #ffb3d9);
+      font-family: 'Comic Sans MS', cursive;
+      color: #c2185b;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* ===== PHONG BÌ TAM GIÁC ===== */
+    .envelope {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      margin: 150px auto;
+      background: #ff99cc;
+      border-radius: 5px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-bottom: 100px solid #ff66a3;
+      transform-origin: top;
+      transition: transform 1s ease-in-out;
+      z-index: 0;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-text {
+      position: absolute;
+      top: 40%;
+      left: 0;
+      width: 100%;
+      font-size: 1.3em;
+      color: white;
+      z-index: 1;
+    }
+
+    /* ===== THIỆP BÊN TRONG ===== */
+    #cardContent {
+      display: none;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 3em;
+      opacity: 0;
+      animation: fadeInText 2s forwards;
+      animation-delay: 1s;
+    }
+
+    h2, p {
+      opacity: 0;
+      animation: fadeInText 2s forwards;
+    }
+
+    h2 {
+      animation-delay: 1.5s;
+      color: #d63384;
+    }
+
+    p {
+      animation-delay: 2s;
+      font-size: 1.3em;
+      margin: 20px auto;
+      width: 80%;
+      max-width: 600px;
+      color: #8e0038;
+    }
+
+    @keyframes fadeInText {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ===== HOA RƠI ===== */
+    .flower {
+      position: absolute;
+      top: -10px;
+      color: #ff66b2;
+      font-size: 24px;
+      animation: fall 5s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ===== NÚT ===== */
+    button {
+      background-color: #ff66a3;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      font-size: 1.2em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background-color: #ff3385;
+      transform: scale(1.1);
+      box-shadow: 0 0 10px #fff;
+    }
+
+    /* ===== HỘP QUÀ ===== */
+    #giftBox {
+      display: none;
+      margin-top: 40px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    #giftBox img {
+      width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,105,180,0.6);
+      transition: transform 0.5s;
+    }
+
+    #giftBox img:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- PHONG BÌ -->
+  <div class="envelope" id="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="envelope-text">💌 Bấm để mở thiệp 💌</div>
+  </div>
+
+  <!-- NỘI DUNG THIỆP -->
+  <div id="cardContent">
+    <h1>💐 Chúc Mừng Ngày 20/10 💐</h1>
+    <h2>Gửi đến mẹ và em gái xinh đẹp 💖</h2>
+    <p>💐 Chúc mẹ và em gái 20/10 thật nhiều niềm vui, luôn xinh đẹp, hạnh phúc và được yêu thương! 💖</p>
+
+    <button onclick="openGift()">🎁 Mở quà 🎁</button>
+
+    <div id="giftBox">
+      <!-- 🖼️ BỐ ĐỔI ẢNH Ở DƯỚI NÀY -->
+      <img src="qua20-10.png" alt="Món quà 20/10" />
+      <div>
+        <p>Con hết tiền rồi hehe</p>
+    </div>
+    </div>
+    
+  </div>
+
+  <script>
+    let opened = false;
+
+    function openEnvelope() {
+      if (opened) return;
+      const envelope = document.getElementById("envelope");
+      envelope.classList.add("open");
+
+      setTimeout(() => {
+        envelope.style.display = "none";
+        document.getElementById("cardContent").style.display = "block";
+        startFlowers();
+      }, 1000);
+
+      opened = true;
+    }
+
+    // Hoa rơi
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.textContent = ['🌸','🌷','💮','🌺'][Math.floor(Math.random() * 4)];
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (3 + Math.random() * 4) + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 5000);
+    }
+
+    function startFlowers() {
+      setInterval(createFlower, 300);
+    }
+
+    // Mở quà
+    function openGift() {
+      const box = document.getElementById('giftBox');
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
